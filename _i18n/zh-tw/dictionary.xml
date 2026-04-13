@@ -90,7 +90,6 @@
   <block id="09c7ee4be0db4e9240de27e931212553" category="inline-link-macro">了解如何設定即用即付訂閱</block>
   <block id="421539f25601331f9f5f1e59cdb43e21" category="section-title">年度合約</block>
   <block id="87e8f36409134ebae86e6c9935f8f457" category="paragraph">當將非活動資料分層到 Amazon S3 或 Azure 時，Cloud Tiering 提供年度合約。其期限分為 1 年、2 年或 3 年。</block>
-  <block id="8a2304319d2e68c914c95280f8d1b529" category="paragraph">目前，分級到 Google CLoud 時不支援年度合約。</block>
   <block id="fce5aebaf837d23e27b8a9d6a54a6467" category="section-title">自備駕照</block>
   <block id="ce9d3c4a1b1b4d789b90174349030aaf" category="paragraph">透過從NetApp購買 *Cloud Tiering* 許可證（以前稱為「Cloud Tiering」許可證）來取得您自己的許可證。您可以購買 1 年、2 年或 3 年期許可證，並指定任意數量的分層容量（最低 10 TiB）。 BYOL Cloud Tiering 許可證是一種浮動許可證，您可以在多個本地ONTAP叢集中使用它。您在 Cloud Tiering 授權中定義的總分層容量可供所有本機叢集使用。</block>
   <block id="7b31eba1fa6d2aa1d3bf4ddb10d4b302" category="inline-link-macro">了解如何使用 Cloud Tiering BYOL 許可證</block>
@@ -499,112 +498,10 @@
   <block id="6d9dd74e7709ef802d299966f7898f6b" category="list-text">*查看案例*：查看有關特定案例的完整詳細資訊。</block>
   <block id="8e6b52a532a4fbbfc98dca3ebfa5f1e6" category="list-text">*更新案例說明*：提供有關您的問題的更多詳細信息，或選擇*上傳文件*以附加最多五個文件。</block>
   <block id="bb6d5d351525342dd6b3cf4d15b6f298" category="list-text">*結案*：提供有關結案原因的詳細信息，然後選擇*結案*。</block>
-  <block id="47295dc1d9c97151e1239a3f1c8e00f7" category="summary">當您從第一個叢集設定分層時， NetApp Cloud Tiering的 30 天免費試用期就開始了。免費試用結束後，您需要透過雲端供應商市場的即用即付或年度訂閱、 NetApp的 BYOL 授權或兩者結合的方式支付 Cloud Tiering 費用。</block>
   <block id="d4cdf3ad28a947017bac9a28090b4755" category="doc">設定NetApp Cloud Tiering許可</block>
-  <block id="80186f1230af2267e2c2e4d2ab8c030e" category="paragraph">在您繼續閱讀之前，請注意以下幾點：</block>
-  <block id="62c129e97c5ee80c24e44b10e3b78808" category="list-text">如果您已經在雲端供應商的市場中訂閱了 Cloud Tiering (PAYGO)，那麼您也會自動訂閱本地ONTAP系統的 Cloud Tiering。您將在 Cloud Tiering *On-Premises 儀表板* 選項卡中看到有效訂閱。您無需再次訂閱。您將在NetApp Console中看到有效訂閱。</block>
-  <block id="d13664b79e47261c681469ef4114071a" category="list-text">BYOL 雲端分層許可證（以前稱為「雲端分層」許可證）是浮動許可證，您可以在NetApp Console組織中的多個本機ONTAP叢集中使用它。這與過去為每個叢集購買一個_FabricPool_許可證不同（並且容易得多）。</block>
-  <block id="d181cf69cc22712ade6a0c67ca47d824" category="list-text">將資料分層到StorageGRID時無需支付任何費用，因此不需要 BYOL 授權或 PAYGO 註冊。此分層資料不計入您在許可證中購買的容量。</block>
-  <block id="d42e6c6c0bd600babc489630de73058f" category="inline-link-macro">詳細了解 Cloud Tiering 的授權工作原理</block>
-  <block id="6cba13359069adfeb75d96e433421999" category="paragraph"><block ref="4e584f79910f9a3a7129b23d958f91fd" category="inline-link-macro-rx"></block>。</block>
-  <block id="4e06fcbdd87dccfbea49bd9c084521b4" category="paragraph">如果您沒有 Cloud Tiering 許可證，則當您為第一個叢集設定分層時，將開始 30 天的 Cloud Tiering 免費試用。  30 天免費試用期結束後，您需要透過即用即付訂閱、年度訂閱、BYOL 授權或組合方式支付 Cloud Tiering 費用。</block>
-  <block id="2c747bf611c932e034372048fa569c80" category="section-title">使用 Cloud Tiering PAYGO 訂閱</block>
-  <block id="bf842c9a2352dda7ee452c6389dda8b8" category="paragraph">透過雲端供應商市場的即用即付訂閱，您可以獲得Cloud Volumes ONTAP系統和許多雲端資料服務（例如 Cloud Tiering）的使用許可。</block>
-  <block id="04feed588dafed177e545fb17eb2abf7" category="inline-link-macro">查看和管理您的訂閱。</block>
-  <block id="64f5478313f04f7c5a2169052a948d5d" category="paragraph">訂閱 Cloud Tiering 後，您可以在控制台中管理您的訂閱。<block ref="a6785eaf43e5124756d493e8691d84c1" category="inline-link-macro-rx"></block></block>
-  <block id="a70c9916d691b1eb3e72bf59caa27ce2" category="section-title">從 AWS Marketplace 訂閱</block>
-  <block id="df5f272e4f3bf41f36db01caae48f251" category="paragraph">從 AWS Marketplace 訂閱 Cloud Tiering，以設定從ONTAP叢集到 AWS S3 的資料分層的即用即付訂閱。</block>
-  <block id="dde92a9474b6efeb2d8329883e015807" category="list-text">在NetApp Console中，選擇 *Mobility &gt; Cloud Tiering &gt; On-Premises Dashboard*。</block>
-  <block id="d41c784e08f185af1ce1746989cf91d8" category="list-text">在“市場訂閱”部分中，選擇“Amazon Web Services”下的“訂閱”，然後選擇“繼續”。</block>
   <block id="cab27dc53edb571cac663ce2e16450dc" category="inline-link">AWS Marketplace</block>
-  <block id="91dc59a4f1029bfd114c7080d99c6a7f" category="list-text">訂閱來自<block ref="60fa25c896f0169de9e5a75989c9f27f" category="inline-link-rx"></block>，然後重新登入NetApp Console完成註冊。</block>
-  <block id="03909f0465e674709c33e446a2657166" category="paragraph">以下影片展示了這個過程：</block>
-  <block id="219885055ccb92e461f88b9ecd25570e" category="video-title">從 AWS Marketplace 訂閱</block>
-  <block id="8feab303f9a851219461fc3a5bccb103" category="section-title">從 Azure 市場訂閱</block>
-  <block id="852bc4eb9abdefdd230a032e3bb1c3f3" category="paragraph">從 Azure 市場訂閱雲端分層，以設定從ONTAP叢集到 Azure Blob 儲存的資料分層的即用即付訂閱。</block>
-  <block id="77824143d5448055b1a9e42829dff0fc" category="list-text">在“市場訂閱”部分中，選擇“Microsoft Azure”下的“訂閱”，然後選擇“繼續”。</block>
   <block id="21e74b3c28d006317f38a2bc8eb1da3b" category="inline-link">Azure 市場</block>
-  <block id="7c106a7be3a83dd7a651793ee01ca157" category="list-text">訂閱來自<block ref="41a6e7dc73b2f1e43bd8c26c6ce83782" category="inline-link-rx"></block>，然後重新登入NetApp Console完成註冊。</block>
-  <block id="0657ebef311800dc99a68ad40de2965a" category="video-title">從 Azure 市場訂閱</block>
-  <block id="4df3a4b719debe027add38476f2fd8fd" category="section-title">從 Google Cloud Marketplace 訂閱</block>
-  <block id="28843f547e457e1963cacff34902c4c6" category="paragraph">從 Google Cloud Marketplace 訂閱 Cloud Tiering，以設定從ONTAP叢集到 Google Cloud 儲存的資料分層的即用即付訂閱。</block>
-  <block id="3d45a9bf38b0873906b93acb9347b2af" category="list-text">在“市場訂閱”部分中，選擇 Google Cloud 下的“訂閱”，然後選擇“繼續”。</block>
-  <block id="98ad2c075d2fb10da4cf15c985c3f43f" category="inline-link">Google雲端市場</block>
-  <block id="a75ad0bcc2a886daf2d9c3cbfa521bc9" category="list-text">訂閱來自<block ref="82ddec44156571798c68c5bde2400da5" category="inline-link-rx"></block>，然後重新登入NetApp Console完成註冊。</block>
-  <block id="c9b7d3dfb0a91a99ab5deba597b6741a" category="video-title">從 Google Cloud Marketplace 訂閱</block>
-  <block id="66145e361f72b54aa011f59d543dfb08" category="section-title">使用年度合約</block>
-  <block id="d096054edb7faff2ef0d9f1b47311274" category="paragraph">透過購買年度合約來每年支付雲端分層費用。年度合約期限有 1 年、2 年或 3 年。</block>
-  <block id="2351127acb653fd60dafc73c8efcb79d" category="inline-link">AWS Marketplace 頁面</block>
-  <block id="54b98a81c2ba2da3e9c721b03a4585b5" category="inline-link">將訂閱與您的 AWS 憑證關聯</block>
-  <block id="b32259fac98434133e04f9d5edeccc2f" category="paragraph">將非活動資料分層到 AWS 時，您可以訂閱<block ref="85c21eb306ec4bcbda7252ca6117fc5c" category="inline-link-rx"></block>。如果您想使用此選項，請從 Marketplace 頁面設定您的訂閱，然後<block ref="3e7d826ab39799649c48f6e2f8f11222" category="inline-link-rx"></block>。</block>
-  <block id="bd0202b4a5e368ede75c41822527f8dd" category="inline-link">Azure 市集頁面</block>
-  <block id="f201c550f444b5128aeb063bf930d1e2" category="inline-link">將訂閱與您的 Azure 憑證關聯</block>
-  <block id="56623ade00abb157c138588791032ca9" category="paragraph">將非活動資料分層到 Azure 時，您可以從<block ref="d5a65c1c4876b0fa6968c9e08ffea7e8" category="inline-link-rx"></block>。如果您想使用此選項，請從 Marketplace 頁面設定您的訂閱，然後<block ref="81924c3896adc46721210987cc1f149c" category="inline-link-rx"></block>。</block>
   <block id="77d720d97cc99bdd67ce50e58655dc3f" category="paragraph">目前，分級到 Google Cloud 時不支援年度合約。</block>
-  <block id="8b09b5b1748988787957d62eb22076ff" category="section-title">使用 Cloud Tiering BYOL 許可證</block>
-  <block id="dd5858b636f3787f9dbc860d3add3563" category="paragraph">NetApp提供的自備授權的有效期限為 1 年、2 年或 3 年。 BYOL *Cloud Tiering* 許可證（以前稱為「Cloud Tiering」許可證）是一種浮動許可證，您可以在NetApp Console組織中的多個本地ONTAP叢集中使用它。您的 Cloud Tiering 授權中定義的總分層容量在您的所有本機叢集之間共用，從而簡化了初始授權和續約。分層 BYOL 授權的最小容量為 10 TiB。</block>
-  <block id="32d21336f5ff01b8e920d65646fad172" category="paragraph">如果您沒有 Cloud Tiering 許可證，請聯絡我們購買：</block>
-  <block id="7d7553997a3a5a75a3b0c10d87de471a" category="list-text">聯絡您的NetApp銷售代表</block>
-  <block id="1952ddeca0b71a5d88548a44205f2c9f" category="list-text">聯繫NetApp支援。</block>
-  <block id="6aa300e24ddf3ee5a99bbb1cf5bb4a72" category="inline-link">點此了解詳情</block>
-  <block id="0f199f0273e305ba4201471ea51e0fda" category="paragraph">或者，如果您擁有未指派的基於節點的Cloud Volumes ONTAP許可證但不會使用，則可以將其轉換為具有相同美元等值和相同到期日的 Cloud Tiering 授權。<block ref="f4c32a82791cf9fc58c736c0aed05092" category="inline-link-rx"></block> 。</block>
-  <block id="f0c53f91250600feccf10114405117b1" category="inline-link-macro">了解如何管理許可證。</block>
-  <block id="61c1df2a806ec005f5e026cf7e67bcac" category="paragraph">您可以在控制台中管理 Cloud Tiering BYOL 授權。您可以新增新的許可證並更新現有的許可證。<block ref="91c9b0ce19e147acb9e693aa326ddc85" category="inline-link-macro-rx"></block></block>
-  <block id="b3419660fa710eee3796f588bd118539" category="section-title">Cloud Tiering BYOL 授權將於 2021 年開始</block>
-  <block id="4ade12024fa0d5b968287596f2637a52" category="paragraph">新的 *Cloud Tiering* 授權於 2021 年 8 月推出，用於使用 Cloud Tiering 服務在NetApp Console中支援的分層配置。  NetApp Console目前支援分層至下列雲端儲存：Amazon S3、Azure Blob 儲存、Google Cloud Storage、 NetApp StorageGRID和與 S3 相容的物件儲存。</block>
-  <block id="beecf2fd8c511928c5d65a11860f7c21" category="paragraph">您過去可能使用過的將本機ONTAP資料分層到雲端的 * FabricPool * 授權僅保留用於沒有網際網路存取的網站（也稱為「暗站」）中的ONTAP部署，以及用於將設定分層到 IBM Cloud Object Storage。如果您使用這種類型的配置，您將使用系統管理員或ONTAP CLI 在每個叢集上安裝FabricPool授權。</block>
-  <block id="b5a6f9ddeef29501280ea54ee2e1a6a9" category="admonition">請注意，分層到StorageGRID不需要FabricPool或 Cloud Tiering 授權。</block>
-  <block id="63b75697f87dc9e5a0f1c93ebf6056b5" category="paragraph">如果您目前正在使用FabricPool許可，則在您的FabricPool許可證達到其到期日或最大容量之前，您不會受到影響。當您需要更新許可證時，或更早聯絡NetApp ，以確保將資料分層到雲端的能力不會中斷。</block>
-  <block id="d2aa8768a477bdec7c3c1ce2d54f14c0" category="list-text">如果您使用控制台中支援的配置，則您的FabricPool許可證將轉換為 Cloud Tiering 許可證，並且它們將出現在控制台中。當這些初始授權到期時，您將需要更新 Cloud Tiering 授權。</block>
-  <block id="bc09c653f410975fa6dd7b35c33b6c6c" category="inline-link">了解如何使用系統管理員進行授權分層</block>
-  <block id="399a2a1becfc475dfe9888938f76ff3c" category="list-text">如果您使用的配置不受控制台支持，那麼您將繼續使用FabricPool許可證。<block ref="f4b8492105dcaca906c2ce90b9ccab9e" category="inline-link-rx"></block> 。</block>
-  <block id="a00fd369198fb13481097340d501bf38" category="paragraph">以下是您需要了解的有關這兩個許可證的一些事項：</block>
-  <block id="d7050f5be573fbec3d0b437870a3a20d" category="cell">Cloud Tiering 許可證</block>
-  <block id="af6f7538512432a33b6eb5ae90974311" category="cell">FabricPool許可證</block>
-  <block id="fea02835528f4e4b182606c16346ded7" category="cell">它是一個浮動許可證，您可以在多個本地ONTAP叢集中使用。</block>
-  <block id="7ef7e4f14899acc64a8c7b40a40b0c18" category="cell">這是您購買並授權給每個集群的每個集群的許可證。</block>
-  <block id="0526523bc353ee275b0e2bf1521b5ac9" category="cell">它在NetApp Console中註冊。</block>
-  <block id="a63ad8d8cc3d36cf738227cc01faa143" category="cell">它使用系統管理員或ONTAP CLI 應用於單一叢集。</block>
-  <block id="0f6d516038c14f2a2526568d93f78db8" category="cell">分層設定和管理透過NetApp Console中的 Cloud Tiering 服務完成。</block>
-  <block id="a7bd9725f68ab51f56b292638f876d9b" category="cell">分層配置和管理透過系統管理員或ONTAP CLI 完成。</block>
-  <block id="3eb0bcea83ab734f87536886d1331c74" category="cell">配置分層後，您可以使用免費試用版在 30 天內無需許可證使用分層服務。</block>
-  <block id="0f54a92e132940776f23febb26ca8ceb" category="cell">配置完成後，您可以免費分層前 10 TB 的資料。</block>
-  <block id="1a2775c2033d975fe4c3cac33877ff93" category="section-title">管理 Cloud Tiering 許可證</block>
-  <block id="fa007ebe399bde224b26e4cfb30db9bf" category="paragraph">如果您的許可期限即將到期，或者您的許可容量已達到限制，您將在 Cloud Tiering 和控制台中收到通知。</block>
-  <block id="ccff941d8f4885bcbcfd3639103bebe7" category="inline-link">了解如何管理許可證</block>
-  <block id="0970f6120d94a50520d76c0f63000f6d" category="paragraph">您可以透過控制台更新現有許可證、查看許可證狀態以及新增許可證。<block ref="bb882bdc6ec13e200eceea14292fcaf3" category="inline-link-rx"></block> 。</block>
-  <block id="d99641589694e93765fada1790db2a0e" category="section-title">將 Cloud Tiering 授權應用於特殊配置的集群</block>
-  <block id="6b96b48c014b5645274b443e9b351af2" category="paragraph">以下配置中的ONTAP叢集可以使用 Cloud Tiering 許可證，但許可證的應用方式必須不同於單節點叢集、HA 配置的叢集、分層鏡像配置中的叢集以及使用FabricPool Mirror 的MetroCluster配置：</block>
-  <block id="04b39654e6e5a443553195d1e2779190" category="list-text">分層到 IBM Cloud Object Storage 的集群</block>
-  <block id="788e22af5bb5495bee686a619fa97145" category="list-text">安裝在「暗站」的集群</block>
-  <block id="c8fe0ffee9071759c56b9a7d98bae676" category="section-title">具有FabricPool許可證的現有叢集的流程</block>
-  <block id="1451b23352470f925dac87a3da139fca" category="inline-link-macro">在 Cloud Tiering 中發現任何這些特殊集群類型</block>
-  <block id="eb5050df74a7237bec4864cad6113b55" category="section-title">新建立集群的流程</block>
-  <block id="9cf61e4fc9ad253b398c1c3be905176d" category="paragraph">當您在 Cloud Tiering 中發現典型叢集時，您將使用 Cloud Tiering 介面配置分層。在這些情況下，會發生以下操作：</block>
-  <block id="0c61daf569ae994053d87f8ed15c641d" category="list-text">「父級」雲端分層許可證追蹤所有叢集用於分層的容量，以確保許可證中有足夠的容量。總許可容量和到期日期顯示在控制台中。</block>
-  <block id="7598b57246c073bebfc5a46a79eecdd5" category="list-text">每個叢集上都會自動安裝「子」分層許可證，以便與「父」許可證進行通訊。</block>
-  <block id="6a20454f9405b48e4d24bf4c97b565d2" category="admonition">系統管理員或ONTAP CLI 中顯示的「子」許可證的許可容量和到期日期不是真實訊息，因此如果資訊不一樣，請不要擔心。這些值由 Cloud Tiering 軟體內部管理。真實資訊在控制台中進行追蹤。</block>
-  <block id="5c47f5b94c062cb59e1084e7104a35ad" category="paragraph">對於上面列出的兩種配置，您需要使用 System Manager 或ONTAP CLI（而不是使用 Cloud Tiering 介面）來配置分層。因此在這些情況下，您需要從 Cloud Tiering 介面手動將「子」許可證推送到這些叢集。</block>
-  <block id="8646b811e05af9f8486c9225ac0c39f3" category="paragraph">請注意，由於分層鏡像配置的資料分層到兩個不同的物件儲存位置，因此您需要購買具有足夠容量的許可證，以便將資料分層到兩個位置。</block>
-  <block id="f457a5079118a07f91a021318abf923e" category="list-text">使用 System Manager 或ONTAP CLI 安裝和設定ONTAP叢集。</block>
-  <block id="a91bdb81c68f1a37a469fa1d5933a14b" category="paragraph">此時不要配置分層。</block>
-  <block id="a49fb32c3dc821374473edfc6c43950a" category="inline-link-macro">購買 Cloud Tiering 許可證</block>
-  <block id="475dfcedf495d633f40c9b9bfd57b55a" category="inline-xref">將許可證添加到數位錢包</block>
-  <block id="fead545b6a0a8d6e90228df1c8e35f19" category="list-text">在控制台中<block ref="8856d761fe4c327e372ed95088b45b9a" category="inline-xref-macro-rx"></block>[新增許可證]。</block>
-  <block id="2ef78cf4a1d7bf5f762483337e16bb3b" category="inline-link-macro">發現新的集群</block>
-  <block id="8f0a75d2d5a82f31f2cf069c3b0ee684" category="inline-image-macro">更多圖標</block>
-  <block id="8e089abf3b3debe599fb2866aabd4320" category="list-text">在「集群」頁面中，選擇<block ref="50acd719b1954eb4890c002b3b5e71a6" category="inline-image-macro-rx" type="image"></block>對於叢集並選擇*部署許可證*。</block>
-  <block id="b84ead730259e42d0aaa3247f1351b36" category="inline-image-macro">顯示如何將分層許可證部署到ONTAP叢集的螢幕截圖。</block>
-  <block id="54cfdff2d2e56824adbc46c622ea54b0" category="paragraph"><block ref="54cfdff2d2e56824adbc46c622ea54b0" category="inline-image-macro-rx" type="image"></block></block>
-  <block id="c4eff2f1ba49500ec073f2a1087a6a62" category="list-text">在「部署許可證」對話方塊中，選擇「部署」。</block>
-  <block id="9b0c8b391da3036b3219d496d996a102" category="paragraph">子許可證已部署到ONTAP叢集。</block>
-  <block id="8b0a08ec64fa62214a614acb1efe653a" category="list-text">返回系統管理員或ONTAP CLI 並設定分層配置。</block>
-  <block id="4bd3288276aa6f67f33d76d6902047a2" category="inline-link">FabricPool鏡像配置資訊</block>
-  <block id="b197b4bf8520425c8c0b02a971bb8d16" category="paragraph"><block ref="b197b4bf8520425c8c0b02a971bb8d16" category="inline-link-rx"></block></block>
-  <block id="d01fd2b5b65b8c38cd7db8dbebfd0ac6" category="inline-link">FabricPool MetroCluster設定訊息</block>
-  <block id="6dfc91892c8d766a3db42ec08d3c133e" category="paragraph"><block ref="6dfc91892c8d766a3db42ec08d3c133e" category="inline-link-rx"></block></block>
-  <block id="653000cdcda1dc1026b9ce4d1c8f33bd" category="inline-link">分層到 IBM Cloud Object Storage 訊息</block>
-  <block id="7c14243eb88d8593d5e3377a174647d2" category="paragraph"><block ref="7c14243eb88d8593d5e3377a174647d2" category="inline-link-rx"></block></block>
   <block id="ca9f4f35a593196b4cd509de82138f42" category="summary">在設定本機ONTAP叢集以將資料分層到特定物件儲存後，您可以在NetApp Cloud Tiering中執行其他物件儲存任務。您可以新增新的物件儲存、將分層資料鏡像到輔助物件儲存、交換主物件儲存和鏡像物件儲存、從聚合中刪除鏡像物件儲存等等。</block>
   <block id="9c99b502766cd4588e110c3ba482e7b5" category="doc">管理NetApp Cloud Tiering中用於資料分層的物件存儲</block>
   <block id="16f6208ef37c5366aebe53da32612604" category="paragraph">在配置本機ONTAP叢集以將資料分層到特定物件儲存後，您可以使用NetApp Cloud Tiering執行其他物件儲存任務。您可以新增新的物件儲存、將分層資料鏡像到輔助物件儲存、交換主物件儲存和鏡像物件儲存、從聚合中刪除鏡像物件儲存等等。</block>
@@ -826,9 +723,7 @@
   <block id="e9b1f53d6cabb3394833a4e102eb6a69" category="section-title">NetApp全新產品</block>
   <block id="c20c107d0d4eef6351660f3590324232" category="paragraph">如果您是NetApp新使用者且沒有 NSS 帳戶，請依照下列步驟操作。</block>
   <block id="b50f0a46135bcb7083b1f2f82032fc26" category="inline-image-macro">幫助選單的螢幕截圖，其中支援是第一個選項</block>
-  <block id="e8d4092baef6680c6a35d5228ae31de2" category="paragraph"><block ref="e8d4092baef6680c6a35d5228ae31de2" category="inline-image-macro-rx" type="image"></block></block>
   <block id="2974170a8b1b5b4a2ac69aacd4c1c9c3" category="list-text">從支援註冊頁面找到您的帳戶 ID 序號。</block>
-  <block id="379f9cd57d97013f3f7fdd24f692a0b1" category="paragraph"><block ref="379f9cd57d97013f3f7fdd24f692a0b1" category="inline-image-macro-rx" type="image"></block></block>
   <block id="dd50e314c18933734174c1156dd9237f" category="inline-link">NetApp 的支援註冊網站</block>
   <block id="78f94e749b89d69dcbf3baff21ccb958" category="list-text">導航至<block ref="e1c4be66250fd76d5c52bfe2cb7daee2" category="inline-link-rx"></block>並選擇*我不是註冊的NetApp客戶*。</block>
   <block id="d4f633ef130727b2776fa7f45024ca7d" category="list-text">填寫必填欄位（帶有紅色星號的欄位）。</block>
@@ -856,8 +751,6 @@
   <block id="a04a3a5322782e8c18d0d64be7e1ccbc" category="paragraph">如果您已有客戶級 NSS 帳戶並嘗試新增合作夥伴級帳戶，情況也是如此。</block>
   <block id="1afe8a81cfddc9fa9559e272bb6b9496" category="list-text">成功登入後， NetApp將儲存 NSS 使用者名稱。</block>
   <block id="1dcb63fd55c4d22e87cb32275b8cc808" category="inline-image-macro">三個水平點的圖標</block>
-  <block id="0dfcbbbe02d3e96f8ad78782e8772587" category="paragraph">這是系統產生的映射到您的電子郵件的 ID。在*NSS 管理*頁面上，您可以顯示來自<block ref="5151db0ded96d46f40ae09b5e5b167a1" category="inline-image-macro-rx" type="image"></block>菜單。</block>
-  <block id="fc79de85a483938f72fbcb9822ec0ae3" category="list-text">如果您需要刷新登入憑證令牌，還有一個*更新憑證*選項<block ref="5151db0ded96d46f40ae09b5e5b167a1" category="inline-image-macro-rx" type="image"></block>菜單。</block>
   <block id="b14d512a3c64fb5df16f6721b0603c63" category="paragraph">使用此選項會提示您再次登入。請注意，這些帳戶的令牌將在 90 天後過期。我們將發布通知來提醒您此事。</block>
   <block id="1e815fba6366f359ca04df3ada68a629" category="summary">透過將非活動資料分層到 Amazon S3 來釋放本地ONTAP叢集上的空間。</block>
   <block id="4f14f95613078b00f83b67ec7531e02d" category="doc">將本地ONTAP叢集中的資料分層到NetApp Cloud Tiering中的 Amazon S3</block>
@@ -872,8 +765,6 @@
   <block id="aada29daee1d64ed0fe907043855cb7e" category="inline-image-macro">二</block>
   <block id="2c6a3868135c65f9cfa432554e55a593" category="paragraph-title"><block ref="54f425ce8d89f4ed6b8a546561af5d60" category="inline-image-macro-rx" type="image"></block>準備控制台代理</block>
   <block id="f7fcc7c2f2139e5cb13bfebee90dde37" category="paragraph">如果您已經在 AWS VPC 或您的場所部署了控制台代理，那麼一切就緒了。如果沒有，那麼您將需要建立代理以將ONTAP資料分層到 AWS S3 儲存。您還需要自訂代理的網路設置，以便它可以連接到 AWS S3。</block>
-  <block id="4c7ba4eb148038d4b94f33fef475e6a1" category="inline-xref">了解如何建立代理以及如何定義所需的網路設定。</block>
-  <block id="75cc4ddfc5deace371775eae0c1996c5" category="paragraph"><block ref="fa6bb7b5effe2b7ea5e23a734f4acc0b" category="inline-xref-macro-rx"></block></block>
   <block id="ca8a2087e5557e317599344687a57391" category="inline-image-macro">三</block>
   <block id="0ccb6a37cea873b6899d9aa76a81d884" category="paragraph-title"><block ref="05b2444faffd66d76e88602ea7dd353f" category="inline-image-macro-rx" type="image"></block>準備本地ONTAP集群</block>
   <block id="1f617ea578d1dda25a8d1343fc33f208" category="paragraph">在NetApp Console中發現您的ONTAP集群，驗證集群是否滿足最低要求，並自訂網路設置，以便集群可以連接到 AWS S3。</block>
@@ -1425,15 +1316,26 @@
   <block id="833f66976dfb40b1fff1906d00d81e43" category="paragraph">如果您希望透過網際網路從本機資料中心到 VPC 建立更安全的連接，則可以在分層啟動精靈中選擇 AWS PrivateLink 連接。如果您打算使用 VPN 或 AWS Direct Connect 透過使用私人 IP 位址的 VPC 終端節點介面連接您的本機系統，則需要它。這種連接類型顯示在<block ref="2050915bab4f6759cf373f4985750764" category="inline-xref-macro-rx"></block>。</block>
   <block id="e264fed64c86a30dfb5ff8b811d8fe4e" category="paragraph">此通知是一項“建議”，旨在幫助您提高系統效率並節省儲存成本。它提供了一個鏈接<block ref="42e4a442d762b5369e021e8b363199d3" category="inline-link-rx"></block>幫助您計算成本節省。</block>
   <block id="6be39c6bfafab590f236e258f50b9b12" category="paragraph"><block ref="1c2f8aa0bfcd23a7f9487ab2cefe0855" category="inline-link-rx"></block>。</block>
-  <block id="4513a79372ed27e3c5ed54e755dd2b0b" category="paragraph">Cloud Tiering 授權也可以與將資料分層到 IBM Cloud Object Storage 的叢集共用。必須使用 System Manager 或ONTAP CLI 設定FabricPool配置，但<block ref="ad5a72c96253a511839f7d21241e389f" category="inline-link-macro-rx"></block></block>
-  <block id="02778b04e5a037c1f79623dbe0edaeaa" category="paragraph"><block ref="ec35df1b46bc45bcde27ce05d4c1911f" category="inline-link-macro-rx"></block>。</block>
-  <block id="bc9c7ebd48973adea5231f10a190728f" category="paragraph">購買 Cloud Tiering 授權後，您需要將該授權新增至NetApp Console。<block ref="14bb9fa35d1b0028e213cd470536d52e" category="inline-link-macro-rx"></block>。</block>
-  <block id="5cc30a9be8f6ac2be14e01b2d4904d11" category="admonition">從 2021 年 8 月開始，舊的 * FabricPool* 許可證被 * Cloud Tiering * 許可證取代。<block ref="22e02f8ddb60d0feddfbbce882c0c8e2" category="inline-link-macro-rx"></block>。</block>
   <block id="9eef93f992624bd8e7298c05ca77b7fa" category="paragraph">要獲得估算，請將您的ONTAP叢集新增至NetApp Console並透過 Cloud Tiering Clusters 頁面進行檢查。選擇叢集的「計算潛在的分層節省」以啟動<block ref="f9f8011c8d4b0dcc7c11e9eaffe3ab07" category="inline-link-rx"></block>看看您能省多少錢。</block>
   <block id="15a4c60a0f86c99eaac0eebe021afdfe" category="list-text"><block ref="15a4c60a0f86c99eaac0eebe021afdfe" category="inline-link-macro-rx"></block></block>
-  <block id="6c28a4f0eec0b4b8b7a2fd2b16db0bf0" category="paragraph">當你<block ref="20b85fbda0982633cbcc10be992f4ea5" category="inline-link-macro-rx"></block>，Cloud Tiering 識別FabricPool許可證並將許可證新增至控制台。這些集群將繼續照常分層資料。當FabricPool授權到期時，您需要購買 Cloud Tiering 授權。</block>
-  <block id="1bde59815d02b55060d6e8d13346a689" category="list-text"><block ref="7f252ad1d739a8ecccf6d5db96c80d7b" category="inline-link-macro-rx"></block>滿足新集群或多個集群所需的容量。</block>
-  <block id="8ba93d5fbdf24a09ecf1780c63d1122d" category="list-text">在雲端分層中，<block ref="7e9f01463f0c1bdc0791002bcf190788" category="inline-link-macro-rx"></block> 。</block>
   <block id="a3f4872361bc7d041bb3195ac8d2c127" category="paragraph">此通知是提高系統效率、降低儲存成本的「建議」。它表示集群分層的冷數據少於 20% - 包括沒有分層數據的集群。它提供了一個鏈接<block ref="42e4a442d762b5369e021e8b363199d3" category="inline-link-rx"></block>幫助您計算成本節省。</block>
   <block id="992d77728a30a0b6ec30278644a2aba6" category="paragraph">如果您使用 3.9.25 或更高版本建立了控制台代理，那麼一切就緒了。預設情況下，將設定自訂角色，該角色提供代理管理 Azure 網路內的資源和流程所需的權限。查看<block ref="f8b5fc8308ce6fe4ed8cf98ab578e96f" category="inline-link-rx"></block>以及<block ref="e1fd674ce022ebb18ca6d2753458c1ab" category="inline-link-rx"></block>。</block>
+  <block id="bde6bbfbb596382f506558c6bab1343b" category="paragraph">NetApp Cloud Tiering 自 2026 年 4 月 26 日起不再提供購買或授權續約。</block>
+  <block id="bb94a9ffb3205557387f0b00f8e24dca" category="paragraph">現有客戶可以繼續使用 NetApp Cloud Tiering 並獲得支援,直到其訂閱或授權合約到期。訂閱到期後,客戶將無法再存取 NetApp Cloud Tiering 功能或獲得支援。</block>
+  <block id="f8a967869572457212675a5d470c728f" category="inline-link-macro">在 ONTAP 叢集上安裝 FabricPool 授權</block>
+  <block id="f1a805b989e2fd716c6ed52db78b4c09" category="paragraph">NetApp 建議客戶與其 NetApp 代表合作，將其現有的分層授權轉換為 ONTAP FabricPool 授權，以提供 ONTAP 中的資料分層功能。如需更多有關如何使用 FabricPool 在 ONTAP 中設定資料分層的資訊，請參閱 <block ref="ecd46e7261f4b06a38f69686168fad8b" category="inline-link-macro-rx"></block>。</block>
+  <block id="d5b1e29a38c69118ebb52ddd25078a82" category="inline-link-macro">NetApp Cloud Tiering 停止供應通知</block>
+  <block id="3c1b98a4347b1e75ca57e51e43e141b2" category="list-text"><block ref="bc9f3746ee1a6c6e91093bc2b9ff13fb" category="inline-link-macro-rx"></block></block>
+  <block id="65afa52dc402fa4f804d1fad742f5b32" category="inline-link-macro">NetApp Cloud Tiering 停止供應常見問題集</block>
+  <block id="91140b6bf054d442adb9178830663a05" category="list-text"><block ref="317d9243bec15035f876da17dbcf900e" category="inline-link-macro-rx"></block></block>
+  <block id="3eaabe1c9f6af35b08c69d2a08c539f7" category="paragraph">Cloud Tiering 授權也可以與將資料分層至 IBM Cloud Object Storage 的叢集共用。FabricPool 組態必須使用 System Manager 或 ONTAP CLI 設定，但<block ref="df7a2efda45472793208a56bceed9a6a" category="inline-link-macro-rx"></block></block>
+  <block id="d5b396b1c5d337663080cada3fbf93a9" category="paragraph"><block ref="cb03f4cf7a034ce9ccf8e59e75f88132" category="inline-link-macro-rx"></block>。</block>
+  <block id="c9f703238144b3bfd7bc67795b94fec8" category="paragraph">購買 Cloud Tiering 授權後，您需要將該授權新增至 NetApp Console。<block ref="d5683b1800dc170565d6b8ebe7ed8974" category="inline-link-macro-rx"></block>。</block>
+  <block id="a143d86f6236f76d3322acea76d2434b" category="admonition">自 2021 年 8 月起，舊的 *FabricPool* 授權已由 *Cloud Tiering* 授權取代。<block ref="5fef56bc71b7561eeca0a8dd2ab51ead" category="inline-link-macro-rx"></block>。</block>
+  <block id="6600665c92651337976c584df2122a6a" category="paragraph">如果您目前正在使用 Cloud Tiering 授權，則在您的 Cloud Tiering 授權到期或達到最大容量之前，您不會受到影響。當您需要更新授權時，請聯絡 NetApp，或更早聯絡以確保您將資料分層至雲端的能力不會中斷。</block>
+  <block id="38fc1b337c0ea26463916fc2913205c1" category="paragraph"><block ref="38fc1b337c0ea26463916fc2913205c1" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="7019a39846e9a2c7f7a80eaba91e4a41" category="paragraph"><block ref="7019a39846e9a2c7f7a80eaba91e4a41" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="1d593c3f7480ada9580d93cd753c3f93" category="paragraph">這是系統產生的與您的電子郵件地址對應的 ID。您可以在 *NSS Management* 頁面的 <block ref="5444f6f0c3983523c8933a1864b2b390" category="inline-image-macro-rx" type="image"></block> 選單中找到您的電子郵件地址。</block>
+  <block id="872eaae7deb6035c20f9bfe6deefd03d" category="list-text">如果您需要刷新登入憑證令牌，<block ref="5444f6f0c3983523c8933a1864b2b390" category="inline-image-macro-rx" type="image"></block> 選單中還有一個「更新憑證」選項。</block>
+  <block id="403f4a170e2d1c03d329e0f0dd8d1b84" category="section-title">2026 年 4 月 13 日</block>
 </blocks>

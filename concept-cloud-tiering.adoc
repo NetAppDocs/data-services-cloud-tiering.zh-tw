@@ -13,7 +13,19 @@ summary: NetApp 的 Cloud Tiering 服務可自動將非活動資料從本機ONTA
 :imagesdir: ./media/
 
 
-[role="lead"]
+[NOTE]
+====
+NetApp Cloud Tiering 自 2026 年 4 月 26 日起不再提供購買或授權續約。
+
+現有客戶可以繼續使用 NetApp Cloud Tiering 並獲得支援,直到其訂閱或授權合約到期。訂閱到期後,客戶將無法再存取 NetApp Cloud Tiering 功能或獲得支援。
+
+NetApp 建議客戶與其 NetApp 代表合作，將其現有的分層授權轉換為 ONTAP FabricPool 授權，以提供 ONTAP 中的資料分層功能。如需更多有關如何使用 FabricPool 在 ONTAP 中設定資料分層的資訊，請參閱 link:https://docs.netapp.com/us-en/ontap/fabricpool/install-license-aws-azure-ibm-task.html["在 ONTAP 叢集上安裝 FabricPool 授權"]。
+
+* link:https://go.digital.netapp.com/rs/683-HWH-936/images/Cloud-Tiering-EOA-Notice2.pdf?version=0&mkt_tok=NjgzLUhXSC05MzYAAAGgvTOT_9L2PauNXYE0fOs0RIz8KK2q5Jb6sg8Yv-97NNJ53ceAab9UAqpKOrAvByxsOWqhIQHNCHgFfM0q3TI["NetApp Cloud Tiering 停止供應通知"]
+* link:https://go.digital.netapp.com/rs/683-HWH-936/images/Cloud-Tiering-EOA-FAQ-v3.pdf?version=0&mkt_tok=NjgzLUhXSC05MzYAAAGgvTOT_rplJe_ZtlY4PQAQRQlewsDa0W4JR55muT0KCThR46zI7-uOhIYfVsxODDKFrnYYvy5uZzvhEKHOwBI["NetApp Cloud Tiering 停止供應常見問題集"]
+
+
+====
 NetApp Cloud Tiering透過自動將非活動資料從本機ONTAP叢集分層到物件存儲，將您的資料中心擴展到雲端。這釋放了叢集上的寶貴空間以用於更多工作負載，而無需更改應用程式層。雲端分層可以降低資料中心的成本，並使您能夠從 CAPEX 模型切換到 O​​PEX 模型。
 
 Cloud Tiering 利用了 _FabricPool_ 的功能。 FabricPool是一種NetApp Data Fabric 技術，可實現資料自動分層到低成本物件儲存。活動（熱）資料保留在本地層（內部ONTAP聚合），而非活動（冷）資料則移動到雲層 - 同時保持ONTAP資料效率。
@@ -70,7 +82,7 @@ TIP: Cloud Volumes ONTAP系統從 Cloud Tiering 來看是唯讀的。 https://do
 * 與 S3 相容的物件儲存（例如 MinIO）
 
 
-Cloud Tiering 授權也可以與將資料分層到 IBM Cloud Object Storage 的叢集共用。必須使用 System Manager 或ONTAP CLI 設定FabricPool配置，但link:task-licensing-cloud-tiering.html#apply-cloud-tiering-licenses-to-clusters-in-special-configurations["此類配置的授權是使用 Cloud Tiering 完成的。"]
+Cloud Tiering 授權也可以與將資料分層至 IBM Cloud Object Storage 的叢集共用。FabricPool 組態必須使用 System Manager 或 ONTAP CLI 設定，但link:task-licensing-cloud-tiering.html["此類配置的授權是使用 Cloud Tiering 完成的。"]
 
 
 NOTE: 您可以將資料從 NAS 磁碟區分層到公有雲或私有雲，例如StorageGRID。當您對透過 SAN 協定存取的資料進行分層時，出於連接方面的考慮， NetApp建議使用私有雲。
@@ -131,7 +143,7 @@ Cloud Tiering 以即用即付模式提供基於消費的授權。透過雲端供
 
 在免費試用期間或未超出 Cloud Tiering BYOL 授權的情況下，您無需支付即用即付訂閱費用。
 
-link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-paygo-subscription["了解如何設定即用即付訂閱"]。
+link:task-licensing-cloud-tiering.html["了解如何設定即用即付訂閱"]。
 
 
 
@@ -139,7 +151,7 @@ link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-paygo-subscription["�
 
 當將非活動資料分層到 Amazon S3 或 Azure 時，Cloud Tiering 提供年度合約。其期限分為 1 年、2 年或 3 年。
 
-目前，分級到 Google CLoud 時不支援年度合約。
+目前，分級到 Google Cloud 時不支援年度合約。
 
 
 
@@ -147,12 +159,12 @@ link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-paygo-subscription["�
 
 透過從NetApp購買 *Cloud Tiering* 許可證（以前稱為「Cloud Tiering」許可證）來取得您自己的許可證。您可以購買 1 年、2 年或 3 年期許可證，並指定任意數量的分層容量（最低 10 TiB）。 BYOL Cloud Tiering 許可證是一種浮動許可證，您可以在多個本地ONTAP叢集中使用它。您在 Cloud Tiering 授權中定義的總分層容量可供所有本機叢集使用。
 
-購買 Cloud Tiering 授權後，您需要將該授權新增至NetApp Console。link:task-licensing-cloud-tiering.html#use-a-cloud-tiering-byol-license["了解如何使用 Cloud Tiering BYOL 許可證"]。
+購買 Cloud Tiering 授權後，您需要將該授權新增至 NetApp Console。link:task-licensing-cloud-tiering.html["了解如何使用 Cloud Tiering BYOL 許可證"]。
 
 如上所述，即使您已經購買了 BYOL 許可證，我們也建議您設定即用即付訂閱。
 
 
-NOTE: 從 2021 年 8 月開始，舊的 * FabricPool* 許可證被 * Cloud Tiering * 許可證取代。link:task-licensing-cloud-tiering.html#cloud-tiering-byol-licensing-starting-in-2021["詳細了解 Cloud Tiering 授權與FabricPool授權的區別"]。
+NOTE: 自 2021 年 8 月起，舊的 *FabricPool* 授權已由 *Cloud Tiering* 授權取代。link:task-licensing-cloud-tiering.html["詳細了解 Cloud Tiering 授權與FabricPool授權的區別"]。
 
 
 

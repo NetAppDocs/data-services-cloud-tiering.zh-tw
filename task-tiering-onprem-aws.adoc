@@ -33,9 +33,6 @@ summary: 透過將非活動資料分層到 Amazon S3 來釋放本地ONTAP叢集�
 [role="quick-margin-para"]
 如果您已經在 AWS VPC 或您的場所部署了控制台代理，那麼一切就緒了。如果沒有，那麼您將需要建立代理以將ONTAP資料分層到 AWS S3 儲存。您還需要自訂代理的網路設置，以便它可以連接到 AWS S3。
 
-[role="quick-margin-para"]
-<<Prepare your agent,了解如何建立代理以及如何定義所需的網路設定。>>
-
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["三"]準備本地ONTAP集群
 [role="quick-margin-para"]
 在NetApp Console中發現您的ONTAP集群，驗證集群是否滿足最低要求，並自訂網路設置，以便集群可以連接到 AWS S3。

@@ -20,8 +20,10 @@ summary: 了解NetApp Cloud Tiering的新功能。
 
 == 2026 年 4 月 13 日
 
-[NOTE]
-====
+
+
+=== NetApp Cloud Tiering 不再提供
+
 NetApp Cloud Tiering 自 2026 年 4 月 26 日起不再提供購買或授權續約。
 
 現有客戶可以繼續使用 NetApp Cloud Tiering 並獲得支援,直到其訂閱或授權合約到期。訂閱到期後,客戶將無法再存取 NetApp Cloud Tiering 功能或獲得支援。
@@ -32,7 +34,6 @@ NetApp 建議客戶與其 NetApp 代表合作，將其現有的分層授權轉�
 * link:https://go.digital.netapp.com/rs/683-HWH-936/images/Cloud-Tiering-EOA-FAQ-v3.pdf?version=0&mkt_tok=NjgzLUhXSC05MzYAAAGgvTOT_rplJe_ZtlY4PQAQRQlewsDa0W4JR55muT0KCThR46zI7-uOhIYfVsxODDKFrnYYvy5uZzvhEKHOwBI["NetApp Cloud Tiering 停止供應常見問題集"]
 
 
-====
 
 
 == 2025年10月6日

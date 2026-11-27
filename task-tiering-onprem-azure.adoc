@@ -18,6 +18,7 @@ summary: 透過將非活動資料分層到 Azure Blob 儲存體來釋放本機ON
 
 
 
+[[quick-start]]
 == 快速啟動
 
 按照以下步驟快速開始，或向下捲動到其餘部分以獲取完整詳細資訊。
@@ -47,6 +48,7 @@ summary: 透過將非活動資料分層到 Azure Blob 儲存體來釋放本機ON
 
 
 
+[[requirements]]
 == 要求
 
 驗證對ONTAP叢集的支援、設定網路並準備物件儲存。
@@ -60,6 +62,8 @@ NOTE: 控制台代理程式和 Blob 儲存之間的通訊僅用於物件儲存�
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === 準備ONTAP集群
 
 將資料分層到 Azure Blob 儲存體時，您的ONTAP叢集必須符合以下要求。
@@ -102,6 +106,7 @@ NOTE: 從ONTAP 9.5 開始，Cloud Tiering 支援FlexGroup卷。設定方式與�
 
 
 
+[[discover-an-ontap-cluster]]
 === 發現ONTAP集群
 
 您需要先將本機ONTAP系統新增至NetApp Console，然後才能開始分層冷資料。
@@ -110,6 +115,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[create-or-switch-agents]]
 === 建立或切換代理
 
 需要代理將資料分層到雲端。將資料分層至 Azure Blob 儲存體時，您可以使用 Azure VNet 或您所在場所中的代理程式。您需要建立一個新的代理，確保目前選定的代理位於 Azure 或本機。
@@ -121,6 +127,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[verify-that-you-have-the-necessary-agent-permissions]]
 === 驗證您是否擁有必要的代理權限
 
 如果您使用 3.9.25 或更高版本建立了控制台代理，那麼一切就緒了。預設情況下，將設定自訂角色，該角色提供代理管理 Azure 網路內的資源和流程所需的權限。查看 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html["所需的自訂角色權限"^]以及 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.html#tiering["Cloud Tiering 所需的特定權限"^]。
@@ -129,6 +136,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === 為控制台代理準備網絡
 
 確保控制台代理程式具有所需的網路連線。該代理程式可以安裝在本機或 Azure 中。
@@ -148,6 +156,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-azure-blob-storage]]
 === 準備 Azure Blob 儲存
 
 設定分層時，您需要確定要使用的資源群組以及屬於該資源群組的儲存帳戶和 Azure 容器。儲存帳戶使 Cloud Tiering 能夠對用於資料分層的 Blob 容器進行身份驗證和存取。
@@ -161,6 +170,7 @@ NOTE: 如果您打算將 Cloud Tiering 設定為使用成本較低的存取層�
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-azure-blob-storage]]
 == 將第一個群集中的非活動資料分層到 Azure Blob 存儲
 
 準備好 Azure 環境後，開始從第一個叢集分層非活動資料。

@@ -27,6 +27,7 @@ NetApp不支援也不對任何第三方物件儲存服務所引起的任何問�
 ====
 
 
+[[quick-start]]
 == 快速啟動
 
 按照以下步驟快速開始，或向下捲動到其餘部分以獲取完整詳細資訊。
@@ -57,6 +58,7 @@ NetApp不支援也不對任何第三方物件儲存服務所引起的任何問�
 
 
 
+[[requirements]]
 == 要求
 
 驗證對ONTAP叢集的支援、設定網路並準備物件儲存。
@@ -70,6 +72,8 @@ NOTE: 代理程式和 S3 相容物件儲存伺服器之間的通訊僅用於物�
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === 準備ONTAP集群
 
 將資料分層到與 S3 相容的物件儲存時，來源ONTAP叢集必須滿足以下要求。
@@ -102,6 +106,7 @@ TIP: Cloud Tiering 支援FlexVol和FlexGroup卷。
 
 
 
+[[discover-an-ontap-cluster]]
 === 發現ONTAP集群
 
 您需要先將本機ONTAP系統新增至控制台，然後才能開始分層冷資料。
@@ -110,6 +115,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-s3-compatible-object-storage]]
 === 準備與 S3 相容的物件存儲
 
 與 S3 相容的物件儲存必須滿足以下要求。
@@ -134,6 +140,7 @@ S3 憑證:: 當您設定分層到與 S3 相容的物件儲存空間時，系統�
 
 
 
+[[create-or-switch-agents]]
 === 建立或切換代理
 
 需要控制台代理將資料分層到雲端。將資料分層到與 S3 相容的物件儲存時，您的場所必須有代理程式可用。您需要安裝新的代理或確保目前選擇的代理位於本地。
@@ -145,6 +152,7 @@ S3 憑證:: 當您設定分層到與 S3 相容的物件儲存空間時，系統�
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === 為控制台代理準備網絡
 
 確保代理程式具有所需的網路連線。
@@ -161,6 +169,7 @@ S3 憑證:: 當您設定分層到與 S3 相容的物件儲存空間時，系統�
 
 
 
+[[tiering-inactive-data-from-your-first-cluster-to-s3-compatible-object-storage]]
 == 將第一個叢集中的非活動資料分層到與 S3 相容的物件存儲
 
 準備好環境後，開始從第一個叢集中分層非活動資料。

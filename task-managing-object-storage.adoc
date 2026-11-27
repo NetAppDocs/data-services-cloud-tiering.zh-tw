@@ -18,6 +18,7 @@ summary: 在設定本機ONTAP叢集以將資料分層到特定物件儲存後，
 
 
 
+[[view-object-stores-configured-for-a-cluster]]
 == 查看為叢集配置的物件存儲
 
 您可以查看為每個叢集配置的所有物件儲存以及它們所附加到的聚合。
@@ -35,6 +36,8 @@ image:screenshot_tiering_object_store_view.png["顯示物件儲存資訊的螢�
 
 
 
+[[add-a-new-object-store]]
+[[adding-a-new-object-store]]
 == 新增新的物件存儲
 
 您可以為叢集中的聚合新增新的物件儲存。創建後，您可以將其附加到聚合。
@@ -87,6 +90,8 @@ IAM 使用者必須與您在 *S3 Bucket* 頁面上選擇或建立的儲存桶位
 
 
 
+[[attach-a-second-object-store-to-an-aggregate-for-mirroring]]
+[[attaching-a-second-object-store-to-an-aggregate-for-mirroring]]
 == 將第二個物件儲存附加到聚合以進行鏡像
 
 您可以將第二個物件儲存附加到聚合以建立FabricPool映像，從而將資料同步分層到兩個物件儲存。您必須有一個物件儲存已附加到聚合。 https://docs.netapp.com/us-en/ontap/fabricpool/create-mirror-task.html["了解有關FabricPool鏡子的更多信息"^] 。
@@ -114,6 +119,8 @@ image:screenshot_tiering_mirror_config_complete.png["螢幕截圖顯示了附加
 
 
 
+[[swap-the-primary-and-mirror-object-store]]
+[[swapping-the-primary-and-mirror-object-store]]
 == 交換主物件存儲和鏡像物件存儲
 
 您可以將主物件儲存和鏡像物件儲存交換為聚合。物件存儲鏡像將成為主存儲，而原始主存儲將成為鏡像。
@@ -132,6 +139,8 @@ image:screenshot_tiering_mirror_swap.png["顯示聚合的交換目標選項的�
 
 
 
+[[remove-a-mirror-object-store-from-an-aggregate]]
+[[removing-a-mirror-object-store-from-an-aggregate]]
 == 從聚合中刪除鏡像物件存儲
 
 如果您不再需要複製到其他物件存儲，則可以刪除FabricPool映像。
@@ -154,6 +163,7 @@ NOTE: 從MetroCluster配置中刪除鏡像物件儲存時，系統會提示您�
 
 
 
+[[migrate-your-tiered-data-to-a-different-cloud-provider]]
 == 將分層資料遷移到其他雲端供應商
 
 雲端分層使您能夠輕鬆地將分層資料遷移到不同的雲端供應商。例如，如果您想從 Amazon S3 移轉到 Azure Blob，則可以依照下列順序執行上面列出的步驟：

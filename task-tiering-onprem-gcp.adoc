@@ -18,6 +18,7 @@ summary: 透過將非活動資料分層到NetApp Cloud Tiering中的 Google Clou
 
 
 
+[[quick-start]]
 == 快速啟動
 
 按照以下步驟快速開始，或向下捲動到其餘部分以獲取完整詳細資訊。
@@ -48,6 +49,7 @@ summary: 透過將非活動資料分層到NetApp Cloud Tiering中的 Google Clou
 
 
 
+[[requirements]]
 == 要求
 
 驗證對ONTAP叢集的支援、設定網路並準備物件儲存。
@@ -61,6 +63,8 @@ NOTE: 代理程式和 Google Cloud Storage 之間的通訊僅用於物件儲存�
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === 準備ONTAP集群
 
 將資料分層到 Google Cloud Storage 時，您的ONTAP叢集必須滿足以下要求。
@@ -103,6 +107,7 @@ NOTE: Cloud Tiering 支援FlexGroup卷。設定方式與任何其他磁碟區相
 
 
 
+[[discover-an-ontap-cluster]]
 === 發現ONTAP集群
 
 您需要先將本機ONTAP系統新增至NetApp Console，然後才能開始分層冷資料。
@@ -111,6 +116,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[create-or-switch-console-agents]]
 === 建立或切換控制台代理
 
 需要控制台代理將資料分層到雲端。將資料分層到 Google Cloud Storage 時，Google Cloud Platform VPC 中必須有代理可用。您需要建立一個新的代理或確保目前選定的代理程式位於 Google Cloud 中。
@@ -121,6 +127,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === 為控制台代理準備網絡
 
 確保控制台代理程式具有所需的網路連線。
@@ -140,6 +147,8 @@ https://cloud.google.com/vpc/docs/configure-private-google-access["私人 Google
 
 
 
+[[prepare-google-cloud-storage]]
+[[preparing-google-cloud-storage]]
 === 準備 Google 雲端存儲
 
 設定分層時，您需要為具有儲存管理員權限的服務帳戶提供儲存存取金鑰。服務帳號使 Cloud Tiering 能夠對用於資料分層的 Cloud Storage 儲存桶進行身份驗證和存取。需要金鑰，以便 Google Cloud Storage 知道誰在發出請求。
@@ -164,6 +173,7 @@ NOTE: 如果您打算將 Cloud Tiering 配置為使用成本較低的儲存類�
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-google-cloud-storage]]
 == 將第一個叢集中的非活動資料分層到 Google Cloud Storage
 
 準備好 Google Cloud 環境後，開始從第一個叢集分層非活動資料。

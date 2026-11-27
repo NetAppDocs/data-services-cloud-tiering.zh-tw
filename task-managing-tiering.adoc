@@ -18,6 +18,8 @@ summary: 現在您已經從本機ONTAP叢集設定了資料分層，您可以從
 
 
 
+[[review-tiering-info-for-a-cluster]]
+[[reviewing-tiering-info-for-a-cluster]]
 == 查看集群的分層信息
 
 檢查雲層、磁碟上的資料或叢集磁碟上的熱資料和冷資料量。或者，您可能想查看叢集磁碟上的熱資料和冷資料的數量。  Cloud Tiering 為每個叢集提供此資訊。
@@ -45,6 +47,8 @@ image:screenshot_tiering_aiq_fabricpool_info.png["該螢幕截圖顯示了使用
 
 
 
+[[tier-data-from-additional-volumes]]
+[[tiering-data-from-additional-volumes]]
 == 來自附加卷的層數據
 
 隨時為附加磁碟區設定資料分層 - 例如，在建立新磁碟區之後。
@@ -82,6 +86,8 @@ ONTAP開始將選定磁碟區的資料分層到雲端。
 
 
 
+[[change-a-volumes-tiering-policy]]
+[[changing-a-volumes-tiering-policy]]
 == 更改磁碟區的分層策略
 
 更改磁碟區的分層策略會改變ONTAP將冷資料分層到物件儲存的方式。改變從你改變政策的那一刻就開始了。它僅改變磁碟區的後續分層行為 - 它不會追溯將資料移至雲層。
@@ -106,6 +112,8 @@ ONTAP變更分層策略並開始根據新策略對資料進行分層。
 
 
 
+[[change-the-network-bandwidth-available-to-upload-inactive-data-to-object-storage]]
+[[changing-the-network-bandwidth-available-to-upload-inactive-data-to-object-storage]]
 == 變更可用於將非活動資料上傳至物件儲存的網路頻寬
 
 當您為叢集啟動雲端分層時，預設情況下， ONTAP可以使用無限量的頻寬將非活動資料從系統中的磁碟區傳輸到物件儲存。如果分層流量影響使用者工作負載，則限制傳輸期間使用的網路頻寬。您可以選擇 1 到 10,000 Mbps 之間的值作為最大傳輸速率。
@@ -125,6 +133,7 @@ image:screenshot_tiering_transfer_rate.png["叢集的最大傳輸速率對話框
 
 
 
+[[download-a-tiering-report-for-your-volumes]]
 == 下載卷的分層報告
 
 下載「層卷」頁面的報告，以便您可以查看所管理叢集上所有磁碟區的分層狀態。只需選擇image:button_download.png["下載"]按鈕。  Cloud Tiering 會產生一個 .CSV 文件，您可以根據需要查看並傳送給其他群組。  .CSV 檔案包含最多 10,000 行資料。
@@ -133,6 +142,8 @@ image:screenshot_tiering_report_download.png["此螢幕截圖顯示如何產生�
 
 
 
+[[migrate-data-from-the-cloud-tier-back-to-the-performance-tier]]
+[[migrating-data-from-the-cloud-tier-back-to-the-performance-tier]]
 == 將資料從雲層遷移回效能層
 
 從雲端存取的分層資料可能會被「重新加熱」並移回效能層。但是，如果您想主動將資料從雲層提升到效能層，您可以在「分層策略」對話方塊中執行此操作。使用ONTAP 9.8 及更高版本時可使用此功能。
@@ -170,6 +181,8 @@ image:screenshot_tiering_policy_settings_with_retrieve.png["顯示可設定分�
 
 
 
+[[manage-tiering-settings-on-aggregates]]
+[[managing-tiering-settings-on-aggregates]]
 == 管理聚合上的分層設置
 
 本地ONTAP系統中的每個聚合都有兩個可以調整的設定：分層完整性閾值以及是否啟用非活動資料報告。
@@ -207,6 +220,7 @@ image:screenshot_tiering_modify_aggregate.png["螢幕截圖顯示了用於修改
 
 
 
+[[fix-operational-health]]
 == 修復運行健康問題
 
 如果發生故障，Cloud Tiering 會在叢集儀表板上顯示「失敗」的運作健康狀況。健康狀況反映了ONTAP系統和NetApp Console的狀態。
@@ -224,6 +238,8 @@ image:screenshot_tiering_modify_aggregate.png["螢幕截圖顯示了用於修改
 
 
 
+[[discover-additional-clusters-from-cloud-tiering]]
+[[discovering-additional-clusters-from-cloud-tiering]]
 == 從 Cloud Tiering 發現更多集群
 
 您可以從分層_叢集_頁面將未發現的本機ONTAP叢集新增至控制台，以便為叢集啟用分層。
@@ -260,6 +276,7 @@ image:screenshot_tiering_discover_cluster.png["此螢幕截圖顯示如何發現
 
 
 
+[[search-for-a-cluster-across-all-console-agents]]
 == 在所有控制台代理程式中搜尋集群
 
 如果您使用多個代理程式來管理環境中的所有存儲，那麼您想要實施分層的某些叢集可能位於另一個代理程式中。如果您不確定哪個代理程式正在管理某個集群，您可以使用 Cloud Tiering 在所有代理程式中進行搜尋。

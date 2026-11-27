@@ -18,6 +18,7 @@ NetApp Cloud Tiering支援多種 Google Cloud 儲存類別和大多數區域。
 
 
 
+[[supported-gcp-storage-classes]]
 == 支援的 GCP 儲存類別
 
 當您從本機ONTAP系統設定到 GCP 的資料分層時，Cloud Tiering 會自動使用 _Standard_ 儲存類別來儲存您的非活動資料。 Cloud Tiering 可以應用生命週期規則，以便資料在一定天數後從_標準_儲存類別轉換到其他儲存類別。您可以從以下儲存類別中進行選擇：
@@ -35,12 +36,14 @@ https://cloud.google.com/storage/docs/storage-classes["了解 Google Cloud Stora
 
 
 
+[[supported-google-cloud-regions]]
 == 支援的 Google Cloud 區域
 
 Cloud Tiering 支援以下區域。
 
 
 
+[[americas]]
 === 美洲
 
 * 愛荷華州
@@ -54,6 +57,7 @@ Cloud Tiering 支援以下區域。
 
 
 
+[[asia-pacific]]
 === 亞太地區
 
 * 香港
@@ -67,6 +71,7 @@ Cloud Tiering 支援以下區域。
 
 
 
+[[europe]]
 === 歐洲
 
 * 比利時

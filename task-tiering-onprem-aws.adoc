@@ -18,6 +18,7 @@ summary: 透過將非活動資料分層到 Amazon S3 來釋放本地ONTAP叢集�
 
 
 
+[[quick-start]]
 == 快速啟動
 
 請按照以下步驟快速開始。本主題的以下部分提供了每個步驟的詳細資訊。
@@ -65,6 +66,7 @@ summary: 透過將非活動資料分層到 Amazon S3 來釋放本地ONTAP叢集�
 
 
 
+[[network-diagrams-for-connection-options]]
 == 連線選項的網路圖
 
 配置從本機ONTAP系統到 AWS S3 的分層時，可以使用兩種連線方法。
@@ -86,12 +88,14 @@ NOTE: 代理程式和 S3 之間的通訊僅用於物件儲存設定。
 
 
 
+[[prepare-your-console-agent]]
 == 準備控制台代理
 
 此代理程式可透過NetApp Console啟用分層功能。需要代理程式來對非活動ONTAP資料進行分層。
 
 
 
+[[create-or-switch-agents]]
 === 建立或切換代理
 
 如果您已經在 AWS VPC 或您的場所部署了代理，那麼一切就緒了。如果沒有，那麼您需要在任一位置建立代理，以將ONTAP資料分層到 AWS S3 儲存。您不能使用部署在其他雲端提供者中的代理程式。
@@ -103,6 +107,7 @@ NOTE: 代理程式和 S3 之間的通訊僅用於物件儲存設定。
 
 
 
+[[agent-networking-requirements]]
 === 代理網路要求
 
 * 確保安裝代理程式的網路啟用以下連線：
@@ -117,12 +122,15 @@ NOTE: 代理程式和 S3 之間的通訊僅用於物件儲存設定。
 
 
 
+[[prepare-your-ontap-cluster]]
+[[preparing-your-ontap-clusters]]
 == 準備ONTAP集群
 
 將資料分層到 Amazon S3 時，您的ONTAP叢集必須符合以下要求。
 
 
 
+[[ontap-requirements]]
 === ONTAP 需求
 
 支援的ONTAP平台::
@@ -149,6 +157,7 @@ NOTE: 從ONTAP 9.5 開始，Cloud Tiering 支援FlexGroup卷。設定方式與�
 
 
 
+[[cluster-networking-requirements]]
 === 叢集網路需求
 
 * 叢集需要從控制台代理到叢集管理 LIF 的入站 HTTPS 連線。
@@ -175,6 +184,7 @@ IP 空間內的所有叢集間 LIF 都必須具有物件儲存的存取權限。
 
 
 
+[[discover-your-ontap-cluster-in-netapp-console]]
 === 在NetApp Console中發現您的ONTAP集群
 
 您需要先在NetApp Console中發現您的本機ONTAP集群，然後才能開始將冷資料分層到物件儲存。您需要知道叢集管理 IP 位址和管理員使用者帳戶的密碼才能新增叢集。
@@ -183,6 +193,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-your-aws-environment]]
 == 準備您的 AWS 環境
 
 當您為新叢集設定資料分層時，系統會提示您是否希望服務建立 S3 儲存桶，或是否要在設定代理程式的 AWS 帳戶中選擇現有的 S3 儲存桶。  AWS 帳戶必須具有您可以在 Cloud Tiering 中輸入的權限和存取金鑰。  ONTAP叢集使用存取金鑰將資料分層到 S3 中和從 S3 中分層。
@@ -194,6 +205,7 @@ NOTE: 如果您打算將 Cloud Tiering 配置為使用成本較低的儲存類�
 
 
 
+[[set-up-s3-permissions]]
 === 設定 S3 權限
 
 您需要設定兩組權限：
@@ -248,6 +260,7 @@ https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
 
 
 
+[[configure-your-system-for-a-private-connection-using-a-vpc-endpoint-interface]]
 === 使用 VPC 終端節點介面配置系統以進行私有連接
 
 如果您打算使用標準公共互聯網連接，則所有權限均由代理設置，您無需執行任何其他操作。此類連接顯示在<<連線選項的網路圖,上面的第一張圖>>。
@@ -300,6 +313,7 @@ Please enter Certificate: Press <Enter> when done
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-amazon-s3]]
 == 將第一個叢集中的非活動資料分層到 Amazon S3
 
 準備好 AWS 環境後，開始從第一個叢集分層非活動資料。

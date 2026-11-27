@@ -18,6 +18,7 @@ summary: 透過將非活動資料分層到NetApp Cloud Tiering中的StorageGRID 
 
 
 
+[[quick-start]]
 == 快速啟動
 
 按照以下步驟快速開始，或向下捲動到其餘部分以獲取完整詳細資訊。
@@ -39,6 +40,7 @@ summary: 透過將非活動資料分層到NetApp Cloud Tiering中的StorageGRID 
 
 
 
+[[requirements]]
 == 要求
 
 驗證對ONTAP叢集的支援、設定網路並準備物件儲存。
@@ -52,6 +54,8 @@ NOTE: 代理程式和StorageGRID之間的通訊僅用於物件儲存設定。
 
 
 
+[[prepare-your-ontap-clusters]]
+[[preparing-your-ontap-clusters]]
 === 準備ONTAP集群
 
 將資料分層到StorageGRID時，您的ONTAP叢集必須符合以下要求。
@@ -92,6 +96,7 @@ NOTE: 從ONTAP 9.5 開始，Cloud Tiering 支援FlexGroup卷。設定方式與�
 
 
 
+[[discover-an-ontap-cluster]]
 === 發現ONTAP集群
 
 您需要先將本機ONTAP系統新增至NetApp Console，然後才能開始分層冷資料。
@@ -100,6 +105,7 @@ https://docs.netapp.com/us-en/bluexp-ontap-onprem/task-discovering-ontap.html["�
 
 
 
+[[prepare-storagegrid]]
 === 準備StorageGRID
 
 StorageGRID必須符合以下要求。
@@ -128,6 +134,7 @@ S3 憑證:: 當您設定分層到StorageGRID時，您需要向 Cloud Tiering 提
 
 
 
+[[create-or-switch-console-agents]]
 === 建立或切換控制台代理
 
 需要控制台代理將資料分層到雲端。將資料分層到StorageGRID時，您的場所必須有代理可用。
@@ -141,6 +148,7 @@ S3 憑證:: 當您設定分層到StorageGRID時，您需要向 Cloud Tiering 提
 
 
 
+[[prepare-networking-for-the-console-agent]]
 === 為控制台代理準備網絡
 
 確保代理程式具有所需的網路連線。
@@ -157,6 +165,7 @@ S3 憑證:: 當您設定分層到StorageGRID時，您需要向 Cloud Tiering 提
 
 
 
+[[tier-inactive-data-from-your-first-cluster-to-storagegrid]]
 == 將第一個叢集中的非活動資料分層到StorageGRID
 
 準備好環境後，開始從第一個叢集中分層非活動資料。

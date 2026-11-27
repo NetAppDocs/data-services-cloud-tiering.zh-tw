@@ -38,6 +38,7 @@ https://www.netapp.com/data-services/tiering/tco-calculator/["使用雲端分層
 
 
 
+[[netapp-console]]
 == NetApp Console
 
 可透過NetApp Console存取NetApp Cloud Tiering 。
@@ -50,6 +51,7 @@ NetApp Console可在企業範圍內跨本機和雲端環境集中管理NetApp儲
 
 
 
+[[features]]
 == 特徵
 
 Cloud Tiering 提供自動化、監控、報告和通用管理介面：
@@ -71,6 +73,7 @@ TIP: Cloud Volumes ONTAP系統從 Cloud Tiering 來看是唯讀的。 https://do
 
 
 
+[[supported-object-storage-providers]]
 == 支援的對象儲存提供者
 
 您可以將本機ONTAP系統中的非活動資料分層到下列物件儲存提供者：
@@ -89,6 +92,7 @@ NOTE: 您可以將資料從 NAS 磁碟區分層到公有雲或私有雲，例如
 
 
 
+[[object-storage-tiers]]
 === 物件儲存層
 
 ONTAP叢集可以將非活動資料分層到單一物件儲存或多個物件儲存。設定資料分層時，您可以選擇新增新的儲存桶/容器或選擇現有的儲存桶/容器，以及儲存類別或存取層。
@@ -105,6 +109,7 @@ NOTE: 您無法為分層到StorageGRID或 S3 相容儲存的資料選擇生命�
 
 
 
+[[pricing-and-licenses]]
 == 定價和許可證
 
 透過按使用量付費訂閱、年度訂閱、自帶NetApp分層授權或組合方式支付雲端分層費用。如果您沒有許可證，您的第一個集群可以享受 30 天的免費試用。
@@ -117,6 +122,7 @@ https://bluexp.netapp.com/pricing#tiering["查看定價詳情"^]。
 
 
 
+[[30-day-free-trial]]
 === 30天免費試用
 
 如果您沒有 Cloud Tiering 許可證，則當您為第一個叢集設定分層時，將開始 30 天的分層免費試用。  30 天免費試用期結束後，您需要透過即用即付訂閱、年度訂閱、BYOL 授權或組合方式支付分層費用。
@@ -125,6 +131,7 @@ https://bluexp.netapp.com/pricing#tiering["查看定價詳情"^]。
 
 
 
+[[pay-as-you-go-subscription]]
 === 按需付費訂閱
 
 Cloud Tiering 以即用即付模式提供基於消費的授權。透過雲端供應商的市場訂閱後，您需要按 GB 為分層資料付費 - 無需預付款。您的雲端提供者將透過每月帳單向您收費。
@@ -147,6 +154,7 @@ link:task-licensing-cloud-tiering.html["了解如何設定即用即付訂閱"]�
 
 
 
+[[annual-contract]]
 === 年度合約
 
 當將非活動資料分層到 Amazon S3 或 Azure 時，Cloud Tiering 提供年度合約。其期限分為 1 年、2 年或 3 年。
@@ -155,6 +163,7 @@ link:task-licensing-cloud-tiering.html["了解如何設定即用即付訂閱"]�
 
 
 
+[[bring-your-own-license]]
 === 自備駕照
 
 透過從NetApp購買 *Cloud Tiering* 許可證（以前稱為「Cloud Tiering」許可證）來取得您自己的許可證。您可以購買 1 年、2 年或 3 年期許可證，並指定任意數量的分層容量（最低 10 TiB）。 BYOL Cloud Tiering 許可證是一種浮動許可證，您可以在多個本地ONTAP叢集中使用它。您在 Cloud Tiering 授權中定義的總分層容量可供所有本機叢集使用。
@@ -168,6 +177,7 @@ NOTE: 自 2021 年 8 月起，舊的 *FabricPool* 授權已由 *Cloud Tiering* �
 
 
 
+[[how-cloud-tiering-works]]
 == 雲端分層的工作原理
 
 Cloud Tiering 是一項由NetApp管理的服務，它使用FabricPool技術將本地ONTAP叢集中的非活動（冷）資料自動分層到公有雲或私有雲中的物件儲存。透過控制台代理可以連接到ONTAP 。
@@ -188,6 +198,7 @@ image:diagram_cloud_tiering.png["架構影像顯示了雲端分層服務與雲�
 
 
 
+[[volume-tiering-policies]]
 === 卷分層策略
 
 當您選擇要分層的磁碟區時，您可以選擇一個套用於每個磁碟區的_卷分層策略_。分層策略決定何時或是否將磁碟區的使用者資料區塊移至雲端。

@@ -18,6 +18,7 @@ NetApp Cloud Tiering支援兩個存取層和大多數區域。
 
 
 
+[[supported-azure-blob-access-tiers]]
 == 支援的 Azure Blob 存取層
 
 當您從本機ONTAP系統設定到 Azure 的資料分層時，Cloud Tiering 會自動使用_Hot_存取層來儲存您的非活動資料。  Cloud Tiering 可以應用生命週期規則，以便資料在一定天數後從_Hot_存取層轉換到_Cool_存取層。
@@ -30,6 +31,7 @@ https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview["了�
 
 
 
+[[supported-azure-regions]]
 == 支援的 Azure 區域
 
 除中國外，所有 Azure 區域均支援雲端分層，在中國，Microsoft Azure 由世紀互聯營運。
